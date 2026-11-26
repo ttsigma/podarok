@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff3f8">
+<title>Маленький квест для тебя 💗</title>
+<style>
+:root{--pink:#d88caf;--deep:#895c78;--ink:#574653;--paper:#fffafd;--soft:#f8eaf2}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:24px 16px 40px;background:linear-gradient(145deg,#fff7fa,#f1e8fa);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex;justify-content:center;align-items:center}
+main{width:min(100%,520px)}
+.card{background:rgba(255,255,255,.88);border:1px solid #f1dce8;border-radius:26px;padding:clamp(22px,6vw,36px);box-shadow:0 18px 55px #9d6c8520;text-align:center}
+.eyebrow{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#b47b99;margin-bottom:12px}
+h1{font-family:Georgia,serif;font-weight:500;font-size:clamp(30px,8vw,42px);line-height:1.12;margin:8px 0 14px;color:#80566f}
+p{font-size:16px;line-height:1.65;margin:10px 0 20px}
+.heart{font-size:42px;margin:6px 0 14px;animation:pulse 1.8s infinite}
+@keyframes pulse{50%{transform:scale(1.12)}}
+.progress{height:6px;background:#f4e3ec;border-radius:10px;overflow:hidden;margin:22px 0}
+.bar{height:100%;width:0;background:linear-gradient(90deg,#d99ab8,#b58ccf);transition:width .35s}
+.step{font-size:12px;color:#a27c91}
+.choices{display:grid;gap:10px;margin-top:22px}
+button{font:inherit;cursor:pointer;border:0}
+.choice,.next{padding:14px 16px;border-radius:15px;background:#fff5fa;border:1px solid #efd6e4;color:#77566a;font-weight:600;transition:.18s}
+.choice:hover,.choice:focus{background:#f8e6f0;transform:translateY(-1px);outline:2px solid #dba3bf}
+.next{background:linear-gradient(100deg,#d99ab8,#b58ccf);color:white;padding:14px 25px;margin-top:14px;box-shadow:0 7px 18px #b58ccf35}
+.hidden{display:none}
+.note{font-size:13px;color:#a88b9b;margin-top:22px}
+.final{font-family:Georgia,serif;font-size:20px;line-height:1.65;color:#80566f}
+.sparkles{font-size:24px;letter-spacing:8px;margin:16px 0}
+</style>
+</head>
+<body>
+<main>
+<section class="card" id="intro">
+  <div class="eyebrow">маленький сюрприз</div>
+  <div class="heart">💌</div>
+  <h1>У меня есть для тебя кое-что</h1>
+  <p>Небольшой квест из нескольких шагов. Не переживай — здесь нет неправильных ответов. Просто нажимай на то, что тебе ближе, и в конце тебя будет ждать кое-что важное.</p>
+  <button class="next" onclick="start()">Начать квест ✨</button>
+  <div class="note">создано с теплом специально для тебя</div>
+</section>
+
+<section class="card hidden" id="game">
+  <div class="eyebrow">секретное послание</div>
+  <div class="step" id="step">Шаг 1 из 4</div>
+  <div class="progress"><div class="bar" id="bar"></div></div>
+  <h1 id="question"></h1>
+  <p id="description"></p>
+  <div class="choices" id="choices"></div>
+  <p class="note" id="hint">Выбери один вариант, чтобы продолжить 💗</p>
+</section>
+
+<section class="card hidden" id="ending">
+  <div class="eyebrow">ты прошёл(ла) квест</div>
+  <div class="heart">💗</div>
+  <h1>А теперь самое главное…</h1>
+  <p class="final">Мне давно хотелось сказать тебе кое-что важное.<br><br>Ты делаешь мои дни светлее. Мне нравится проводить с тобой время, разговаривать и просто знать, что ты есть.<br><br><strong>Ты мне очень нравишься. Я влюблён(а) в тебя. ❤️</strong><br><br>Не нужно отвечать сразу — мне просто хотелось быть честным(ой) и поделиться тем, что у меня на сердце.</p>
+  <div class="sparkles">✦ 💗 ✦</div>
+  <p>Спасибо, что дошёл(ла) до конца.</p>
+  <button class="next" onclick="restart()">Пройти ещё раз</button>
+</section>
+</main>
+<script>
+const levels = [
+ {q:"Первый вопрос: что лучше всего делает день особенным?",d:"Представь, что у тебя свободный вечер. Что выберешь?",a:["Долгий разговор обо всём на свете","Прогулку без конкретного плана","Смешные видео и много смеха","Тихий вечер с любимой музыкой"]},
+ {q:"Ты нашёл(ла) маленькую записку…",d:"Что бы тебе было приятнее в ней увидеть?",a:["«Улыбнись, ты чудесный человек»","«Я вспомнил(а) о тебе сегодня»","«Давай скорее увидимся»","«У меня есть для тебя сюрприз»"]},
+ {q:"Следующая подсказка спрятана в воспоминании.",d:"Какой момент хочется сохранить подольше?",a:["Когда мы долго разговариваем","Когда смеёмся над какой-то ерундой","Когда поддерживаем друг друга","Даже обычный момент рядом"]},
+ {q:"Финальный выбор!",d:"Какое послание ты бы открыл(а) первым?",a:["Очень милое и нежное 💗","Неожиданное и искреннее ✨","Смешное, но с важным смыслом 💌","То, что давно хотели сказать"] }
+];
+let current=0;
+function start(){document.getElementById('intro').classList.add('hidden');document.getElementById('game').classList.remove('hidden');render()}
+function render(){
+ const l=levels[current];
+ document.getElementById('step').textContent=`Шаг ${current+1} из ${levels.length}`;
+ document.getElementById('bar').style.width=`${current/levels.length*100}%`;
+ document.getElementById('question').textContent=l.q;
+ document.getElementById('description').textContent=l.d;
+ document.getElementById('hint').textContent='Выбери один вариант, чтобы продолжить 💗';
+ const box=document.getElementById('choices');box.innerHTML='';
+ l.a.forEach((answer)=>{const b=document.createElement('button');b.className='choice';b.textContent=answer;b.onclick=()=>advance();box.appendChild(b)});
+}
+function advance(){current++;if(current<levels.length){render()}else{document.getElementById('game').classList.add('hidden');document.getElementById('ending').classList.remove('hidden');document.getElementById('bar').style.width='100%'}}
+function restart(){current=0;document.getElementById('ending').classList.add('hidden');document.getElementById('game').classList.remove('hidden');render()}
+</script>
+</body>
+</html>
